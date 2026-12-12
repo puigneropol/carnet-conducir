@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet B · 5 minutos al día</title>
+<meta name="theme-color" content="#0b5cab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carnet B">
+<style>
+:root { --c: #0b5cab; --c2: #e3eefa; --bg: #f4f6f9; --ok: #17813b; --okbg: #e3f5e9; --ko: #c0261c; --kobg: #fdeceb; --txt: #1b1f24; --mut: #5f6b7a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 18px/1.45 system-ui, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--txt); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+header { background: var(--c); color: #fff; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; }
+header h1 { font-size: 19px; margin: 0; flex: 1; }
+header button { background: none; border: 1px solid #ffffff90; color: #fff; border-radius: 10px; padding: 8px 14px; font: inherit; font-size: 16px; }
+.racha { font-weight: 700; font-size: 16px; }
+main { max-width: 640px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
+button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.big { display: block; width: 100%; text-align: left; border: 0; border-radius: 16px; padding: 18px; margin-bottom: 12px; font: inherit; color: #fff; background: var(--c); box-shadow: 0 2px 6px #0b5cab33; }
+.big b { display: block; font-size: 21px; }
+.big small { opacity: .9; font-size: 15px; }
+.big.alt { background: #fff; color: var(--txt); box-shadow: 0 1px 3px #0002; }
+.big.alt b { color: var(--c); }
+.big.ko { background: #fff; color: var(--txt); border-left: 6px solid var(--ko); box-shadow: 0 1px 3px #0002; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 18px; }
+.stat { background: #fff; border-radius: 14px; padding: 12px; text-align: center; box-shadow: 0 1px 3px #0002; }
+.stat b { display: block; font-size: 26px; color: var(--c); }
+.stat small { color: var(--mut); font-size: 14px; }
+h2 { font-size: 17px; color: var(--mut); text-transform: uppercase; letter-spacing: .5px; margin: 22px 0 10px; }
+.tema { background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 3px #0002; }
+.tema .top { display: flex; align-items: center; gap: 10px; }
+.tema .ico { font-size: 26px; }
+.tema .nom { flex: 1; font-weight: 600; }
+.tema .pct { color: var(--mut); font-size: 15px; }
+.bar { height: 6px; background: #e4e8ee; border-radius: 3px; overflow: hidden; margin: 8px 0 10px; }
+.bar i { display: block; height: 100%; background: var(--ok); transition: width .3s; }
+.row { display: flex; gap: 8px; }
+.btn { flex: 1; border: 0; border-radius: 12px; padding: 12px; font: inherit; font-weight: 600; font-size: 16px; background: var(--c2); color: var(--c); }
+.btn.main { background: var(--c); color: #fff; }
+.btn:active, .big:active, .opt:active { transform: scale(.98); }
+/* tarjeta de teoría */
+.card { background: #fff; border-radius: 18px; padding: 22px 20px; box-shadow: 0 2px 8px #0002; min-height: 300px; display: flex; flex-direction: column; }
+.card .n { color: var(--mut); font-size: 15px; }
+.card h3 { font-size: 23px; margin: 6px 0 12px; color: var(--c); }
+.card p { margin: 0 0 16px; font-size: 19px; }
+.truco { margin-top: auto; background: #fff6d6; border-radius: 12px; padding: 12px 14px; font-weight: 600; }
+.truco::before { content: "💡 Para recordar: "; font-weight: 400; }
+.dots { display: flex; gap: 6px; justify-content: center; margin: 14px 0; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: #c9d2dd; }
+.dots i.on { background: var(--c); }
+/* preguntas */
+.prog { display: flex; align-items: center; gap: 10px; color: var(--mut); font-size: 15px; margin-bottom: 8px; }
+.prog .bar { flex: 1; margin: 0; }
+.tag { font-size: 14px; color: var(--mut); }
+.preg { font-size: 21px; font-weight: 600; margin: 6px 0 16px; }
+.opt { display: flex; gap: 12px; width: 100%; text-align: left; background: #fff; border: 2px solid #d8dee6; border-radius: 14px; padding: 14px; margin-bottom: 10px; font: inherit; color: inherit; }
+.opt .l { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c2); color: var(--c); font-weight: 700; display: grid; place-items: center; font-size: 16px; }
+.opt.ok { border-color: var(--ok); background: var(--okbg); }
+.opt.ok .l { background: var(--ok); color: #fff; }
+.opt.ko { border-color: var(--ko); background: var(--kobg); }
+.opt.ko .l { background: var(--ko); color: #fff; }
+.opt:disabled { color: inherit; }
+.expl { border-radius: 14px; padding: 14px; margin: 4px 0 14px; font-size: 17px; }
+.expl.ok { background: var(--okbg); }
+.expl.ko { background: var(--kobg); }
+.expl b { display: block; margin-bottom: 4px; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+.res { text-align: center; padding: 10px 0 6px; }
+.res .em { font-size: 64px; }
+.res h3 { font-size: 28px; margin: 4px 0; }
+.res p { color: var(--mut); margin: 4px 0 18px; }
+.fallo { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px #0002; font-size: 16px; }
+.fallo .q { font-weight: 600; margin-bottom: 6px; }
+.fallo .k { color: var(--ko); }
+.fallo .o { color: var(--ok); font-weight: 600; }
+.fallo .e { color: var(--mut); margin-top: 4px; }
+.sticky { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); }
+.voz { background: none; border: 0; font-size: 22px; padding: 4px; align-self: flex-end; margin-top: -8px; }
+.nota { color: var(--mut); font-size: 14px; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<header><h1 id="tit">Carnet B</h1><span class="racha" id="racha"></span><button id="volver" hidden>Inicio</button></header>
+<main id="app"></main>
+<script src="datos.js"></script>
+<script>
+// ---------- datos y progreso ----------
+const ALL = TEMAS.flatMap(t => t.q.map((q, i) => ({ id: t.id + "-" + i, tema: t, p: q[0], ops: q[1], ok: q[2], ex: q[3] })));
+const KEY = "carnetB";
+const S = Object.assign({ q: {}, dias: [], examenes: [], leido: {} }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const hoy = () => new Date().toISOString().slice(0, 10);
+const st = id => S.q[id] || { ok: 0, ko: 0, r: 0 };      // r = aciertos seguidos
+const dominada = id => st(id).r >= 2;                      // 2 aciertos seguidos = la sabes
+const fallada = id => st(id).ko > 0 && !dominada(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+
+function anota(q, bien) {
+  const s = st(q.id);
+  if (bien) { s.ok++; s.r++; } else { s.ko++; s.r = 0; }
+  S.q[q.id] = s;
+  if (S.dias[S.dias.length - 1] !== hoy()) S.dias.push(hoy());
+  save();
+}
+function racha() {   // días seguidos practicando hasta hoy (o ayer)
+  let n = 0, d = new Date();
+  if (!S.dias.includes(hoy())) d.setDate(d.getDate() - 1);
+  while (S.dias.includes(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+// ---------- pantallas ----------
+let timer = null;
+function pantalla(titulo, html, inicio) {
+  clearInterval(timer);
+  $("#tit").textContent = titulo;
+  $("#volver").hidden = !!inicio;
+  const r = racha(); $("#racha").textContent = r ? "🔥 " + r : "";
+  $("#app").innerHTML = html;
+  scrollTo(0, 0);
+  speechSynthesis && speechSynthesis.cancel();
+}
+$("#volver").onclick = () => inicio();
+
+function inicio() {
+  const dom = ALL.filter(q => dominada(q.id)).length;
+  const fall = ALL.filter(q => fallada(q.id)).length;
+  const ult = S.examenes.slice(-5);
+  const aprob = ult.length ? Math.round(100 * ult.filter(e => e <= 3).length / ult.length) + "%" : "—";
+  pantalla("Carnet B", `
+    <button class="big" id="rapida"><b>⚡ Sesión de 5 minutos</b><small>10 preguntas. Primero lo que fallaste, después lo nuevo.</small></button>
+    <button class="big alt" id="examen"><b>📝 Simulacro de examen DGT</b><small>30 preguntas · 30 minutos · aprobado con 3 fallos o menos</small></button>
+    ${fall ? `<button class="big ko" id="fallos"><b>🔁 Repasar mis fallos (${fall})</b><small>Desaparecen cuando aciertas 2 veces seguidas.</small></button>` : ""}
+    <div class="stats">
+      <div class="stat"><b>${dom}/${ALL.length}</b><small>preguntas dominadas</small></div>
+      <div class="stat"><b>${aprob}</b><small>aprobados en tus últimos ${ult.length || ""} simulacros</small></div>
+    </div>
+    <h2>Temas: lee 1 minuto y practica</h2>
+    ${TEMAS.map((t, i) => {
+      const n = t.q.filter((_, j) => dominada(t.id + "-" + j)).length, pct = Math.round(100 * n / t.q.length);
+      return `<div class="tema"><div class="top"><span class="ico">${t.ico}</span><span class="nom">${t.t}</span><span class="pct">${pct}%</span></div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="row"><button class="btn" data-teo="${i}">${S.leido[t.id] ? "✓ " : ""}Teoría (${t.teoria.length})</button><button class="btn main" data-test="${i}">Test (${t.q.length})</button></div></div>`;
+    }).join("")}
+    <p class="nota">Funciona sin conexión. Tu progreso se guarda en este móvil.<br>Contenido orientativo basado en las normas DGT vigentes en 2026.</p>`, true);
+  $("#rapida").onclick = () => test("Sesión rápida", sesionRapida, false);
+  $("#examen").onclick = () => test("Simulacro", simulacro, true);
+  if (fall) $("#fallos").onclick = () => test("Mis fallos", () => shuffle(ALL.filter(q => fallada(q.id))).slice(0, 15), false);
+  document.querySelectorAll("[data-teo]").forEach(b => b.onclick = () => teoria(TEMAS[b.dataset.teo], 0));
+  document.querySelectorAll("[data-test]").forEach(b => b.onclick = () => { const t = TEMAS[b.dataset.test]; test(t.t, () => shuffle(ALL.filter(q => q.tema === t)), false); });
+}
+
+const simulacro = () => shuffle(ALL).slice(0, 30);
+function sesionRapida() {
+  const fall = shuffle(ALL.filter(q => fallada(q.id)));
+  const nuevas = shuffle(ALL.filter(q => !S.q[q.id]));
+  const resto = shuffle(ALL.filter(q => S.q[q.id] && !fallada(q.id)));
+  return [...fall.slice(0, 4), ...nuevas, ...resto].filter((q, i, a) => a.indexOf(q) === i).slice(0, 10);
+}
+
+function teoria(t, i) {
+  const c = t.teoria[i], ult = i === t.teoria.length - 1;
+  if (ult) { S.leido[t.id] = true; save(); }
+  pantalla(t.ico + " " + t.t, `
+    <div class="card"><span class="n">Ficha ${i + 1} de ${t.teoria.length}</span><button class="voz" id="voz" aria-label="Escuchar">🔊</button>
+      <h3>${c[0]}</h3><p>${c[1]}</p><div class="truco">${c[2]}</div></div>
+    <div class="dots">${t.teoria.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="row">
+      <button class="btn" id="ant" ${i ? "" : "hidden"}>‹ Anterior</button>
+      <button class="btn main" id="sig">${ult ? "Practicar este tema ›" : "Siguiente ›"}</button>
+    </div>`);
+  $("#voz").onclick = () => di(c[0] + ". " + c[1] + ". Para recordar: " + c[2]);
+  $("#ant").onclick = () => teoria(t, i - 1);
+  $("#sig").onclick = () => ult ? test(t.t, () => shuffle(ALL.filter(q => q.tema === t)), false) : teoria(t, i + 1);
+  let x0 = null;   // deslizar para pasar ficha
+  $(".card").ontouchstart = e => x0 = e.touches[0].clientX;
+  $(".card").ontouchend = e => { const dx = e.changedTouches[0].clientX - x0; if (dx < -50 && !ult) teoria(t, i + 1); if (dx > 50 && i) teoria(t, i - 1); };
+}
+
+function di(txt) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt); u.lang = "es-ES"; u.rate = 1.05;
+  speechSynthesis.speak(u);
+}
+
+// examen: respuestas sin corrección hasta el final. Práctica: corrección inmediata y la fallada vuelve al final de la ronda.
+function test(nombre, gen, examen) {
+  const cola = gen();
+  const total = cola.length, fallos = [], repetidas = new Set();
+  let n = 0, aciertos = 0, fin = Date.now() + 30 * 60e3;
+  const siguiente = () => {
+    if (!cola.length) return resultado();
+    const q = cola.shift(), orden = shuffle([0, 1, 2]);
+    n++;
+    pantalla(nombre, `
+      <div class="prog"><span>${Math.min(n, total)}/${total}</span><div class="bar"><i style="width:${100 * (n - 1) / total}%"></i></div>${examen ? `<span class="timer" id="t"></span>` : `<span>✓ ${aciertos}</span>`}</div>
+      <div class="tag">${q.tema.ico} ${q.tema.t}${repetidas.has(q) ? " · otra vez" : ""}</div>
+      <div class="preg">${esc(q.p)}</div>
+      ${orden.map((o, k) => `<button class="opt" data-o="${o}"><span class="l">${"ABC"[k]}</span><span>${esc(q.ops[o])}</span></button>`).join("")}
+      <div id="fb"></div>`);
+    if (examen) { const tick = () => { const s = Math.max(0, fin - Date.now()) / 1000 | 0; $("#t").textContent = `⏱ ${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; if (!s) resultado(); }; tick(); timer = setInterval(tick, 1000); }
+    document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const elegida = +b.dataset.o, bien = elegida === q.ok;
+      anota(q, bien);
+      if (bien) aciertos++; else fallos.push([q, elegida]);
+      if (examen) return siguiente();
+      if (navigator.vibrate && !bien) navigator.vibrate(120);
+      document.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.o === q.ok) x.classList.add("ok"); });
+      if (!bien) { b.classList.add("ko"); if (!repetidas.has(q)) { repetidas.add(q); cola.push(q); } }
+      $("#fb").innerHTML = `<div class="expl ${bien ? "ok" : "ko"}"><b>${bien ? "✅ ¡Correcto!" : "❌ No es esa." + (repetidas.has(q) && cola.includes(q) ? " Te la volveré a preguntar." : "")}</b>${esc(q.ex)}</div>
+        <div class="sticky"><button class="btn main" id="sig" style="width:100%;padding:16px">${cola.length ? "Siguiente ›" : "Ver resultado"}</button></div>`;
+      $("#sig").onclick = siguiente;
+      $("#sig").scrollIntoView({ behavior: "smooth", block: "end" });
+    });
+  };
+  const resultado = () => {
+    if (examen) { const sinResp = total - aciertos - fallos.length; S.examenes.push(fallos.length + sinResp); save(); }
+    const nf = examen ? total - aciertos : fallos.length;
+    const apto = examen ? nf <= 3 : nf === 0;
+    pantalla(nombre, `
+      <div class="res"><div class="em">${examen ? (apto ? "🎉" : "📚") : (apto ? "🏆" : "💪")}</div>
+        <h3>${examen ? (apto ? "APTO" : "NO APTO") : `${aciertos} de ${total + repetidas.size}`}</h3>
+        <p>${examen ? `${nf} fallo${nf === 1 ? "" : "s"} (máximo 3 para aprobar)` : apto ? "¡Sin un fallo!" : "Las falladas irán a «Repasar mis fallos»."}</p></div>
+      <div class="row"><button class="btn main" id="otra">${examen ? "Otro simulacro" : "Otra ronda"}</button><button class="btn" id="ini">Inicio</button></div>
+      ${fallos.length ? `<h2>Repasa lo que fallaste</h2>` + fallos.map(([q, e]) => `<div class="fallo"><div class="q">${esc(q.p)}</div><div class="k">✗ ${esc(q.ops[e])}</div><div class="o">✓ ${esc(q.ops[q.ok])}</div><div class="e">${esc(q.ex)}</div></div>`).join("") : ""}`);
+    $("#otra").onclick = () => test(nombre, gen, examen);
+    $("#ini").onclick = inicio;
+  };
+  siguiente();
+}
+
+inicio();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
